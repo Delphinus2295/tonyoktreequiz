@@ -405,7 +405,7 @@ $("pve").onclick = () => { window._pv2 = true; window._m = window._m || "ขอ�
 const lk = s => esc(s).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener" style="color:var(--a);word-break:break-all">$1</a> <button class="cpy" type="button" data-c="$1">📋 คัดลอก</button>');
 document.querySelectorAll(".pr").forEach(b => b.onclick = () => { const t = $("msg"); t.value += (t.value ? "\n" : "") + b.dataset.t; t.focus(); });
 window._rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-async function openReveal(){ let r = null;
+async function openReveal(){ let r = "girl";
   try { if (db) { const s = await db.doc("reveal/result").get(); if (s.exists) r = s.data().gender; } } catch(e){}
   if (r === "girl" || r === "boy") { GENDER = r; window._pv = false; $("wait").classList.add("hide"); reveal(); }
   else { $("wait").classList.remove("hide"); $("rcs").textContent = db ? "ยังไม่ประกาศผล ลองใหม่ทีหลังนะ" : "ยังเชื่อมต่อระบบไม่ได้ ลองเปิดลิงก์ใหม่"; if (!window._m) $("msgbox").classList.remove("hide"); $("wait").scrollIntoView({behavior:"smooth"}); } }
